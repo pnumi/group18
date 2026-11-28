@@ -1,4 +1,3 @@
-
 library(ggplot2)
 library(readr)
 library(dplyr)
@@ -80,3 +79,6 @@ ggplot(bank_clean, aes(x = factor(Dependent_count), y = Credit_Limit)) +
        x = "Number of Financial Dependents",
        y = "Borrowing Limit (US$)") +
   theme_minimal()
+# Wilcoxon rank-sum test: is Credit Limit different between males and females?
+wilcox.test(Credit_Limit ~ Gender, data = bank_clean, conf.int = TRUE)
+

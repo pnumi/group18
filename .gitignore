@@ -1,0 +1,15 @@
+# R / RStudio session and project state
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# Generated analysis output
+BankChurners_clean.csv
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~

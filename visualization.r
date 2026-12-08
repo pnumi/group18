@@ -62,7 +62,7 @@ histogram <- ggplot(bank_clean, aes(x = Credit_Limit)) +
   expand_limits(x = 40000, y = 2500) +
   labs(title  = "Histogram of distribution of the credit limit",
        x      = "Credit Limit (US$)",
-       y      = "Number of customers",
+       y      = "Frequency",
        colour = NULL) +
   geom_vline(data = stats,
              aes(xintercept = Value, color = Metric, linetype = Metric),

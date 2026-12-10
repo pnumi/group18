@@ -54,23 +54,59 @@ normal_curve <- function(x) {
   dnorm(x, mean(credit_limit), sd(credit_limit)) * n * bar_width
 }
 
+
 histogram <- ggplot(bank_clean, aes(x = Credit_Limit)) +
+  
   geom_histogram(binwidth = bar_width, boundary = 0,
                  fill = "steelblue", colour = "white") +
+  
   stat_function(fun = normal_curve, aes(colour = "Normal curve"),
                 linewidth = 1) +
+  
   expand_limits(x = 40000, y = 2500) +
-  labs(title  = "Histogram of distribution of the credit limit",
-       x      = "Credit Limit (US$)",
-       y      = "Frequency",       colour = NULL) +
+  
+  labs(title = "Histogram of distribution of the credit limit",
+       x = "Credit Limit (US$)",
+       y = "Frequency",
+       colour = NULL) +
+  
   geom_vline(data = stats,
              aes(xintercept = Value, color = Metric, linetype = Metric),
              linewidth = 1) +
+  
+  # Hide zero labels on both axes
+  scale_x_continuous(
+    labels = function(x) ifelse(x == 0, " ", x),
+    expand = expansion(mult = c(0, 0.02))
+  ) +
+  
+  scale_y_continuous(
+    labels = function(y) ifelse(y == 0, " ", y),
+    expand = expansion(mult = c(0, 0.02))
+  ) +
+  
+  # Add ONE zero at the bottom-left corner
+  annotate("text",
+           x = 0, y = 0,
+           label = " 0",
+           hjust = 1.4,
+           vjust = 1.5,
+           size = 3.5) +
+  
   scale_color_manual(values = c("Mean" = "red", "Median" = "blue")) +
+  
   scale_linetype_manual(values = c("Mean" = "solid", "Median" = "dashed")) +
+  
   theme_minimal() +
-  theme(axis.line = element_line(colour = "black"),
-        axis.ticks = element_line(colour = "black"))
+  
+  theme(
+    axis.line = element_line(colour = "black"),
+    axis.ticks = element_line(colour = "black"),
+    plot.title = element_text(hjust = 0.5),
+    plot.margin = margin(15, 25, 35, 35)
+  ) +
+  
+  coord_cartesian(clip = "off")
 
 print(histogram)
 
